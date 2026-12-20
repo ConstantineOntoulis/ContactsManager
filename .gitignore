@@ -1,8 +1,48 @@
-bin/
-obj/
-/packages/
+# IDE-specific configuration
+.idea/
+.vs/
+.vscode/
 riderModule.iml
 /_ReSharper.Caches/
+*.user
+*.suo
+*.sln.docstates
 
-# JetBrains Rider
-.idea/
+# Build outputs
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# NuGet packages
+/packages/
+*.nupkg
+*.snupkg
+
+# Test results and code coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Logs
+[Ll]ogs/
+*.log
+
+# Local databases
+*.mdf
+*.ldf
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+
+# Operating system files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Frontend dependencies
+node_modules/
+.angular/cache/
