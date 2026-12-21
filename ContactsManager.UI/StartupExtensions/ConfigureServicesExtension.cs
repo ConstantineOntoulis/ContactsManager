@@ -1,8 +1,6 @@
 using System.Globalization;
-using contacts.Filters.ActionFilters;
 using Entities;
 using Microsoft.AspNetCore.HttpLogging;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using Repositories;
@@ -20,17 +18,7 @@ public static class ConfigureServicesExtension
 
         var culture = new CultureInfo("en-GB");
 
-        services.AddControllersWithViews(options =>
-        {
-            options.Filters.Add(new TypeFilterAttribute(typeof(ResponseHeaderActionFilter))
-            {
-                Arguments = new object[]
-                {
-                    "My-Key-From-Global",
-                    "My-Value-From-Global"
-                }
-            });
-        });
+        services.AddControllersWithViews();
 
         services.AddScoped<ICountriesRepository, CountriesRepository>();
         services.AddScoped<IPersonsRepository, PersonsRepository>();
