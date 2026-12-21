@@ -1,16 +1,5 @@
-using System.Globalization;
-using contacts.Filters.ActionFilters;
 using contacts.Middleware;
 using contacts.StartupExtensions;
-using Entities;
-using Microsoft.AspNetCore.HttpLogging;
-using Microsoft.AspNetCore.Mvc;
-using ServiceContracts;
-using Services;
-using Microsoft.EntityFrameworkCore;
-using OfficeOpenXml;
-using RepositoryContracts;
-using Repositories;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
