@@ -18,14 +18,21 @@ public class ApplicationDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<Country>().ToTable("Countries");
-        modelBuilder.Entity<Person>().ToTable("Persons");
+
+        modelBuilder.Entity<Person>().ToTable("Persons", table =>
+        {
+            table.HasCheckConstraint("CHK_TIN", "len([TaxIdentificationNumber]) = 8");
+        });
 
         //seed database tables from external json files
         string countriesJson = System.IO.File.ReadAllText("countries.json");
         string personsJson = System.IO.File.ReadAllText("persons.json");
 
-        List<Country> countries = System.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson);
-        List<Person> persons = System.Text.Json.JsonSerializer.Deserialize<List<Person>>(personsJson);
+        List<Country> countries = System.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson)
+                                  ?? throw new InvalidDataException("Country seed data cannot be null");
+
+        List<Person> persons = System.Text.Json.JsonSerializer.Deserialize<List<Person>>(personsJson)
+                               ?? throw new InvalidDataException("Person seed data cannot be null");
 
         foreach (Country country in countries)
         {
@@ -41,9 +48,6 @@ public class ApplicationDbContext : DbContext
             .HasColumnName("TaxIdentificationNumber")
             .HasColumnType("varchar(8)")
             .HasDefaultValue("ABC12345");
-
-        modelBuilder.Entity<Person>()
-            .HasCheckConstraint("CHK_TIN", "len([TaxIdentificationNumber]) = 8");
     }
 
     public List<Person> sp_GetAllPersons()

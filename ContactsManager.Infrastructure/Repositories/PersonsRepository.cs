@@ -57,7 +57,7 @@ public class PersonsRepository : IPersonsRepository
 
     public async Task<Person> UpdatePerson(Person person)
     {
-        Person matchingPerson = await _dbContext.Persons.FirstOrDefaultAsync(temp => temp.PersonID == person.PersonID);
+        Person? matchingPerson = await _dbContext.Persons.FirstOrDefaultAsync(temp => temp.PersonID == person.PersonID);
 
         if (matchingPerson == null)
             return person;
@@ -69,9 +69,9 @@ public class PersonsRepository : IPersonsRepository
         matchingPerson.CountryID = person.CountryID;
         matchingPerson.Address = person.Address;
         matchingPerson.ReceiveNewsLetters = person.ReceiveNewsLetters;
-        
+
         int countUpdated = await _dbContext.SaveChangesAsync();
-        
+
         return matchingPerson;
     }
 }
