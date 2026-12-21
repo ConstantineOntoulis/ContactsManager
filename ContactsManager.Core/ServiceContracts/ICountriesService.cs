@@ -26,7 +26,7 @@ public interface ICountriesService
     /// </summary>
     /// <param name="countryID">CountryID (guid) to search</param>
     /// <returns>Matching country as CountryResponse object</returns>
-    Task<CountryResponse>? GetCountryByCountryID(Guid? countryID);
+    Task<CountryResponse?> GetCountryByCountryID(Guid? countryID);
 
     /// <summary>
     /// Uploads countries from excel file into database

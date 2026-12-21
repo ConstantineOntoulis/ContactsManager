@@ -8,7 +8,7 @@ namespace ServiceContracts.DTO.CountryDTO;
 public class CountryResponse
 {
     public Guid CountryID { get; set; }
-    public string CountryName { get; set; }
+    public required string CountryName { get; set; }
 
     public override bool Equals(object? obj)
     {
