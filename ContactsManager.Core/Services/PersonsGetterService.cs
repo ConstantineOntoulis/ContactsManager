@@ -14,13 +14,10 @@ namespace Services;
 
 public class PersonsGetterService : IPersonsGetterService
 {
-    //Private field
     private readonly IPersonsRepository _personsRepository;
-    //private readonly ICountriesService _countriesService;
     private readonly ILogger<PersonsGetterService> _logger;
     private readonly IDiagnosticContext _diagnosticContext;
 
-    //constructor
     public PersonsGetterService(IPersonsRepository personsRepository, ILogger<PersonsGetterService> logger, IDiagnosticContext diagnosticContext)
     {
         _personsRepository = personsRepository;
@@ -31,18 +28,11 @@ public class PersonsGetterService : IPersonsGetterService
     public virtual async Task<List<PersonResponse>> GetAllPersons()
     {
         _logger.LogInformation("GetAllPersons of PersonsService");
-        
+
         var persons = await _personsRepository.GetAllPersons();
 
-        //SELECT * from Persons
         return persons
             .Select(temp => temp.ToPersonResponse()).ToList();
-
-        /*
-        return _db.sp_GetAllPersons()
-            .Select(temp => ConvertPersonToPersonResponse(temp)).ToList();
-        */
-        //Need to do the same or UPDATE and DELETE Person!!
     }
 
     public virtual async Task<PersonResponse?> GetPersonByPersonID(Guid? personID)
@@ -62,8 +52,7 @@ public class PersonsGetterService : IPersonsGetterService
         string searchBy, string? searchString)
     {
         _logger.LogInformation("GetFilteredPersons of PersonsService");
-        
-        // Return all people if no search criteria are provided
+
         if (string.IsNullOrWhiteSpace(searchBy) ||
             string.IsNullOrWhiteSpace(searchString))
         {
@@ -73,13 +62,13 @@ public class PersonsGetterService : IPersonsGetterService
             {
                 people = await GetAllPersons();
             }
-            
+
             _diagnosticContext.Set("People", people);
 
             return people;
         }
 
-        // Handle date filtering separately
+        //filter formatted dates in memory rather than through the repository
         if (searchBy == nameof(PersonResponse.DateOfBirth))
         {
             List<PersonResponse> allPeople;
@@ -87,18 +76,16 @@ public class PersonsGetterService : IPersonsGetterService
             using (Operation.Time("Retrieval Timing: GetPeopleList (DateOfBirth)"))
             {
                 allPeople = await GetAllPersons();
-            }    
-            
+            }
+
             return allPeople.Where(person =>
                     person.DateOfBirth?.ToString("dd MMM yyyy")
                         .Contains(searchString, StringComparison.OrdinalIgnoreCase) == true)
                 .ToList();
         }
 
-        // Prepare the search term
         string searchTerm = searchString.ToLowerInvariant();
 
-        // Define the filtering condition
         Expression<Func<Person, bool>>? predicate = searchBy switch
         {
             nameof(PersonResponse.PersonName) =>
@@ -124,8 +111,7 @@ public class PersonsGetterService : IPersonsGetterService
 
             _ => null
         };
-        
-        // Default case: Return all people if searchBy is invalid
+
         if (predicate is null)
         {
             List<PersonResponse> allPeople;
@@ -141,7 +127,6 @@ public class PersonsGetterService : IPersonsGetterService
         if (predicate == null)
             return await GetAllPersons();
 
-        // Retrieve filtered people from the repository
         List<Person> matchingPeople;
 
         using (Operation.Time("Time for Filtered Persons from Database"))
@@ -150,8 +135,7 @@ public class PersonsGetterService : IPersonsGetterService
         }
 
         _diagnosticContext.Set("Persons", matchingPeople);
-        
-        // Convert Person entities into PersonResponse objects
+
         return matchingPeople
             .Select(person => person.ToPersonResponse())
             .ToList();
@@ -161,10 +145,10 @@ public class PersonsGetterService : IPersonsGetterService
     {
         MemoryStream memoryStream = new MemoryStream();
 
+        //keep the underlying stream open after disposing the csv writer
         using (CsvWriter csvWriter = CsvWriter.Create(
                    memoryStream, leaveOpen: true))
         {
-            // Write column headings
             csvWriter.WriteField(nameof(PersonResponse.PersonName));
             csvWriter.WriteField(nameof(PersonResponse.Email));
             csvWriter.WriteField(nameof(PersonResponse.DateOfBirth));
@@ -178,7 +162,6 @@ public class PersonsGetterService : IPersonsGetterService
 
             List<PersonResponse> persons = await GetAllPersons();
 
-            // Write person records
             foreach (PersonResponse person in persons)
             {
                 csvWriter.WriteField(person.PersonName);
@@ -231,7 +214,7 @@ public class PersonsGetterService : IPersonsGetterService
 
             int row = 2;
 
-            List<PersonResponse> persons = await GetAllPersons();       
+            List<PersonResponse> persons = await GetAllPersons();
 
             foreach (PersonResponse person in persons)
             {

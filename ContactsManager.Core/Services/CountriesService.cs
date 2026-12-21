@@ -1,50 +1,42 @@
 ﻿using Entities;
 using Microsoft.AspNetCore.Http;
-using ServiceContracts;
-using ServiceContracts.DTO.CountryDTO;
 using OfficeOpenXml;
 using RepositoryContracts;
+using ServiceContracts;
+using ServiceContracts.DTO.CountryDTO;
 
 namespace Services;
 
 public class CountriesService : ICountriesService
 {
-    //private field so that several methods, and several calls to those methods, need access to the same list
     private readonly ICountriesRepository _countriesRepository;
-    
-    //constructor
+
     public CountriesService(ICountriesRepository countriesRepository)
     {
         _countriesRepository = countriesRepository;
     }
-    
+
     public async Task<CountryResponse> AddCountry(CountryAddRequest? countryAddRequest)
     {
-        //Validation: countryAddRequest parameter can't be null
         if (countryAddRequest == null)
         {
             throw new ArgumentNullException(nameof(countryAddRequest));
         }
-        
-        //Validation: CountryName can't be null
+
         if (countryAddRequest.CountryName == null)
         {
             throw new ArgumentException(nameof(countryAddRequest.CountryName));
         }
-        
-        //Validation: CountryName can't be duplicate
+
         if (await _countriesRepository.GetCountryByCountryName(countryAddRequest.CountryName) != null)
         {
             throw new ArgumentException("Given country name already exists");
         }
-        
-        //Convert object from CountryAddRequest to Country Type
+
         Country country = countryAddRequest.ToCountry();
-        
-        //Generate CountryID
+
         country.CountryID = Guid.NewGuid();
-        
-        //Add country object into _countries
+
         await _countriesRepository.AddCountry(country);
 
         return country.ToCountryResponse();
@@ -68,7 +60,7 @@ public class CountriesService : ICountriesService
 
         if (country_response_from_list == null)
             return null;
-        
+
         return country_response_from_list.ToCountryResponse();
     }
 
@@ -84,7 +76,7 @@ public class CountriesService : ICountriesService
                         ?? throw new InvalidDataException("Countries worksheet not found.");
 
         List<Country> countries = await _countriesRepository.GetAllCountries();
-        
+
         var existingNames = countries
             .Select(country => country.CountryName)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);

@@ -12,7 +12,7 @@ public class PersonsGetterServiceWithFewExcelFields : IPersonsGetterService
     {
         _personsGetterService = personsGetterService;
     }
-    
+
     public async Task<List<PersonResponse>> GetAllPersons()
     {
         return await _personsGetterService.GetAllPersons();
@@ -53,7 +53,7 @@ public class PersonsGetterServiceWithFewExcelFields : IPersonsGetterService
 
             int row = 2;
 
-            List<PersonResponse> persons = await GetAllPersons();       
+            List<PersonResponse> persons = await GetAllPersons();
 
             foreach (PersonResponse person in persons)
             {

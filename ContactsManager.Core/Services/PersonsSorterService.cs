@@ -1,41 +1,30 @@
-using System.Globalization;
-using System.Linq.Expressions;
-using CsvHelper;
-using Entities;
-using Exceptions;
 using Microsoft.Extensions.Logging;
-using OfficeOpenXml;
 using RepositoryContracts;
 using Serilog;
-using SerilogTimings;
 using ServiceContracts;
 using ServiceContracts.DTO.PersonDTO;
 using ServiceContracts.Enums;
-using Services.Helpers;
 
 namespace Services;
 
 public class PersonsSorterService : IPersonsSorterService
 {
-    //Private field
     private readonly IPersonsRepository _personsRepository;
-    //private readonly ICountriesService _countriesService;
     private readonly ILogger<PersonsSorterService> _logger;
     private readonly IDiagnosticContext _diagnosticContext;
 
-    //constructor
     public PersonsSorterService(IPersonsRepository personsRepository, ILogger<PersonsSorterService> logger, IDiagnosticContext diagnosticContext)
     {
         _personsRepository = personsRepository;
         _logger = logger;
         _diagnosticContext = diagnosticContext;
     }
-    
+
     public async Task<List<PersonResponse>> GetSortedPeople(List<PersonResponse> allPeople, string sortBy,
         SortOrderOptions sortOrder)
     {
         _logger.LogInformation("GetSortedPeople of PersonsService");
-        
+
         if (string.IsNullOrEmpty(sortBy))
             return allPeople;
 

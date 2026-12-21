@@ -32,7 +32,7 @@ public class PersonsGetterServiceChild : PersonsGetterService
 
             int row = 2;
 
-            List<PersonResponse> persons = await GetAllPersons();       
+            List<PersonResponse> persons = await GetAllPersons();
 
             foreach (PersonResponse person in persons)
             {
