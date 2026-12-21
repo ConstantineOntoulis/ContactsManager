@@ -6,7 +6,6 @@ public class ValidationHelper
 {
     internal static void ModelValidation(object obj)
     {
-        //Model Validations
         ValidationContext validationContext = new ValidationContext(obj);
         List<ValidationResult> validationResults = new List<ValidationResult>();
         

@@ -11,7 +11,6 @@ public static class PersonExtensions
     /// <returns>Returns the converted PersonResponse object</returns>
     public static PersonResponse ToPersonResponse(this Person person)
     {
-        //person => PersonResponse
         return new PersonResponse()
         {
             PersonID = person.PersonID,

@@ -10,7 +10,6 @@ public class CountryResponse
     public Guid CountryID { get; set; }
     public string CountryName { get; set; }
 
-    //It compares the current object to another object of CountryResponse type and returns trues, if both values are same; otherwise returns false
     public override bool Equals(object? obj)
     {
         if (obj == null)
