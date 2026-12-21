@@ -32,15 +32,13 @@ public static class ConfigureServicesExtension
             });
         });
 
-        //add services into IoC container
         services.AddScoped<ICountriesRepository, CountriesRepository>();
         services.AddScoped<IPersonsRepository, PersonsRepository>();
         services.AddScoped<ICountriesService, CountriesService>();
-        
+
         services.AddScoped<IPersonsGetterService, PersonsGetterServiceWithFewExcelFields>();
-        //services.AddScoped<IPersonsGetterService, PersonsGetterServiceChild>();
         services.AddScoped<PersonsGetterService, PersonsGetterService>();
-        
+
         services.AddScoped<IPersonsAdderService, PersonsAdderService>();
         services.AddScoped<IPersonsSorterService, PersonsSorterService>();
         services.AddScoped<IPersonsUpdaterService, PersonsUpdaterService>();
@@ -49,13 +47,13 @@ public static class ConfigureServicesExtension
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection")));
-        
+
         services.AddHttpLogging(options =>
         {
             options.LoggingFields =
                 HttpLoggingFields.RequestProperties | HttpLoggingFields.ResponsePropertiesAndHeaders;
         });
-        
+
         return services;
     }
 }
