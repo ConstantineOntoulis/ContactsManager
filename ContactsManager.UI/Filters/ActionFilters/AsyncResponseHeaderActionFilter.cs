@@ -17,12 +17,10 @@ public class AsyncResponseHeaderActionFilter : IAsyncActionFilter
     
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
-        //Before Logic
         _logger.LogInformation("{FilterName}.{MethodName} method - before", nameof(AsyncResponseHeaderActionFilter), nameof(OnActionExecutionAsync));
         
-        await next(); //calls the subsequent filter or action method
+        await next(); 
 
-        //After Logic
         _logger.LogInformation("{FilterName}.{MethodName} method - after", nameof(AsyncResponseHeaderActionFilter), nameof(OnActionExecutionAsync));
         
         context.HttpContext.Response.Headers[_key] = _value;

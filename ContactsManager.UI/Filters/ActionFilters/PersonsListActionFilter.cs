@@ -22,7 +22,6 @@ public class PersonsListActionFilter : IActionFilter
         {
             string? searchBy =  Convert.ToString(context.ActionArguments["searchBy"]);
 
-            //Validate the searchBy parameter value
             if (!string.IsNullOrEmpty(searchBy))
             {
                 var searchByOptions = new List<string>()
@@ -36,7 +35,6 @@ public class PersonsListActionFilter : IActionFilter
                     nameof(PersonResponse.ReceiveNewsLetters)
                 }; 
 
-                //Reset the searchBy parameter value
                 if (searchByOptions.Contains(searchBy) == false)
                 {
                     _logger.LogInformation("searchBy actual value {searchBy}", searchBy);

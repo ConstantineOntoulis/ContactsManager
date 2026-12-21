@@ -38,13 +38,11 @@ public class PersonCreateAndEditPostActionFilter : IAsyncActionFilter
             .Select(e => e.ErrorMessage)
             .ToList();
 
-        //Retrieve the personRequest argument from the action method
         if (!context.ActionArguments.TryGetValue("personRequest", out var personRequest))
         {
             throw new InvalidOperationException("The required personRequest argument was not found.");
         }
 
-        //Determine which view to return based on the submitted DTO type
         string viewName = personRequest switch
         {
             PersonAddRequest => "CreatePerson",
@@ -52,11 +50,6 @@ public class PersonCreateAndEditPostActionFilter : IAsyncActionFilter
             _ => throw new InvalidOperationException("Unsupported request type.")
         };
 
-        //Instead of returning a ViewResult directly,
-        //we short-circuit the pipeline by assigning the result to context.Result
-
         context.Result = homeController.View(viewName, personRequest);
-
-        //Short-circuits or skips the subsequent action filters & action method
     }
 }

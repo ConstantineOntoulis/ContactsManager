@@ -4,7 +4,6 @@ namespace contacts.Filters.ActionFilters;
 
 public class ResponseHeaderActionFilter : ActionFilterAttribute
 {
-    //private readonly ILogger<ResponseHeaderActionFilter> _logger;
     private readonly string _key;
     private readonly string _value;
 
