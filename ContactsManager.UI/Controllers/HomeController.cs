@@ -22,7 +22,6 @@ namespace contacts;
 [TypeFilter(typeof(HandleExceptionFilter))]
 public class HomeController : Controller
 {
-    //private fields
     private readonly IPersonsGetterService _personsGetterService;
     private readonly IPersonsAdderService _personsAdderService;
     private readonly IPersonsSorterService _personsSorterService;
@@ -31,9 +30,8 @@ public class HomeController : Controller
     private readonly ICountriesService _countriesService;
     private readonly ILogger<HomeController> _logger;
 
-    //constructor
     public HomeController(
-        IPersonsGetterService personsGetterService, IPersonsAdderService personsAdderService, 
+        IPersonsGetterService personsGetterService, IPersonsAdderService personsAdderService,
         IPersonsSorterService personsSorterService, IPersonsUpdaterService personsUpdaterService,
         IPersonsDeleterService personsDeleterService, ICountriesService countriesService,
         ILogger<HomeController> logger)
@@ -50,14 +48,8 @@ public class HomeController : Controller
     [Route("/")]
     [Route("index")]
     [TypeFilter(typeof(PersonsListActionFilter))]
-    //[TypeFilter(typeof(ResponseHeaderActionFilter),
-    //    Arguments = new object[] { "My-Key-From-ActionMethod", "My-Value-From-ActionMethod" }, Order = 1)]
-    
     [ResponseHeaderActionFilter("My-Key-From-ActionMethod", "My-Value-From-ActionMethod")]
-    
     [FactoryResponseHeaderActionFilter("X-App", "ContactsManager", 1)]
-
-    [TypeFilter(typeof(PersonsListActionFilter))]
     [SkipFilter]
     public async Task<IActionResult> Index(string searchBy, string? searchString,
         string sortBy = nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)
@@ -66,7 +58,6 @@ public class HomeController : Controller
         _logger.LogDebug(
             $"searchBy: {searchBy}, searchString: {searchString}, sortBy: {sortBy}, sortOrder: {sortOrder}");
 
-        //Search
         ViewBag.SearchFields = new Dictionary<string, string>()
         {
             { nameof(PersonResponse.PersonName), "Person Name" },
@@ -81,16 +72,13 @@ public class HomeController : Controller
         ViewBag.CurrentSearchBy = searchBy;
         ViewBag.CurrentSearchString = searchString;
 
-        //Sort
         List<PersonResponse> sortedPeople = await _personsSorterService.GetSortedPeople(persons, sortBy, sortOrder);
         ViewBag.CurrentSortBy = sortBy;
         ViewBag.CurrentSortOrder = sortOrder.ToString();
 
-        return View(sortedPeople); //Views/Home/Index.cshtml
+        return View(sortedPeople);
     }
 
-    //Executes when the user clicks on the "Create Person" hyperlink
-    //(while opening the create view)
     [Route("add")]
     [HttpGet]
     public async Task<IActionResult> CreatePerson()
@@ -102,11 +90,6 @@ public class HomeController : Controller
             Text = temp.CountryName,
             Value = temp.CountryID.ToString()
         });
-        /*{
-            Text = "Greece",
-            Value = "123"
-        };*/
-        //this is like writing <option value="123">Greece</option>
 
         return View();
     }
@@ -118,37 +101,14 @@ public class HomeController : Controller
     [TypeFilter(typeof(FeatureDisabledResourceFilter), Arguments = new object[] { false })]
     public async Task<IActionResult> Create(PersonAddRequest personRequest)
     {
-        //ModelState validation now happens through the ActionFilter:
-
-        /*if (!ModelState.IsValid)
-        {
-            List<CountryResponse> countries = await _countriesService.GetAllCountries();
-
-            ViewBag.Countries = countries
-                .Select(temp => new SelectListItem()
-                {
-                    Text = temp.CountryName,
-                    Value = temp.CountryID
-                        .ToString()
-                }).ToList();
-
-            ViewBag.Errors = ModelState.Values
-                .SelectMany(x => x.Errors)
-                .Select(e => e.ErrorMessage)
-                .ToList();
-
-            return View("CreatePerson", personRequest);
-        } */
-
-        //call the service method
+        //model validation is handled by PersonCreateAndEditPostActionFilter
         await _personsAdderService.AddPerson(personRequest);
 
-        //navigate to Index() action method (it makes another get request to "persons/index"
         return RedirectToAction("Index", "Home");
     }
 
     [HttpGet]
-    [Route("edit/{personID}")] //Eg: /persons/edit/1
+    [Route("edit/{personID}")]
     [TypeFilter(typeof(TokenResultFilter))]
     public async Task<IActionResult> EditPerson(Guid personID)
     {
@@ -234,10 +194,8 @@ public class HomeController : Controller
     [Route("/PersonsPDF")]
     public async Task<IActionResult> PersonsPDF()
     {
-        //Get list of persons
         List<PersonResponse> persons = await _personsGetterService.GetAllPersons();
 
-        //Return view as pdf
         return new ViewAsPdf("PersonsPDF", persons, ViewData)
         {
             PageMargins = new Rotativa.AspNetCore.Options.Margins()

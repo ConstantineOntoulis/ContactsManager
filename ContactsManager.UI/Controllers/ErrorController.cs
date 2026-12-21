@@ -16,6 +16,6 @@ public class ErrorController : Controller
             ViewBag.ErrorMessage = exceptionHandlerPathFeature.Error.Message;
         }
         
-        return View(); //Views/Shared/Error
+        return View();
     }
 }
