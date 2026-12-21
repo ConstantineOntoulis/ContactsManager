@@ -15,26 +15,13 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//Logging
-//Serilog:
 builder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration loggerConfiguration) =>
 {
-    loggerConfiguration.ReadFrom.Configuration(context.Configuration) //reading configuration setting from built-in IConfiguration
-        .ReadFrom.Services(services); //read out current app's services and make them available to Serilog
+    loggerConfiguration.ReadFrom.Configuration(context.Configuration)
+        .ReadFrom.Services(services);
 });
 
-builder.Services.ConfigureServices(builder.Configuration); //invoke custom extension method
-
-/* Built-in Logging:
-builder.Host.ConfigureLogging(loggingProvider =>
-{
-    loggingProvider.ClearProviders();
-    loggingProvider.AddConsole();
-    loggingProvider.AddDebug();
-    loggingProvider.AddEventLog();
-});
-*/
-
+builder.Services.ConfigureServices(builder.Configuration);
 
 // Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ContactsDb;Integrated Security=True;Encrypt=False
 // Linux Connection String:
@@ -56,12 +43,6 @@ app.UseSerilogRequestLogging();
 
 app.UseHttpLogging();
 
-//app.Logger.LogDebug("debug-message");
-//app.Logger.LogInformation("information-message");
-//app.Logger.LogWarning("warning-message");
-//app.Logger.LogError("error-message");
-//app.Logger.LogCritical("critical-message");
-    
 Rotativa.AspNetCore.RotativaConfiguration.Setup("wwwroot", wkhtmltopdfRelativePath: "Rotativa");
 
 app.UseStaticFiles();
