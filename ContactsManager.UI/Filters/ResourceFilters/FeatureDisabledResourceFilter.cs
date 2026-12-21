@@ -20,9 +20,7 @@ public class FeatureDisabledResourceFilter : IAsyncResourceFilter
 
         if (_isDisabled)
         {
-            //context.Result = new NotFoundResult(); //404 - Not Found Error Message
-            
-            context.Result = new StatusCodeResult(501); //501 - Not Implemented
+            context.Result = new StatusCodeResult(501); 
         }
         else
         {

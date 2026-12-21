@@ -21,7 +21,6 @@ public class HandleExceptionFilter : IExceptionFilter
                 .ToString(), 
             context.Exception.Message);
         
-        //Only do this in Developer environment
         context.Result = new ContentResult()
         {
             Content = context.Exception.Message, StatusCode = 500
