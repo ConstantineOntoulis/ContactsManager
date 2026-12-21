@@ -6,7 +6,6 @@
 
 <form asp-controller="Home" asp-action="Index" method="get">
 
-    <!-- Breadcrumb starts -->
     <div class="flex">
         <div class="flex-1">
             <div class="text-grey">
@@ -30,7 +29,6 @@
                class="button-link button-blue-back ml">Download as Excel</a>
         </div>
     </div>
-    <!-- Breadcrumb ends -->
 
     <div class="table-container">
 
@@ -54,7 +52,6 @@
                             <option value="@field.Key">@field.Value</option>
                         }
                     }
-                    @* Eg: searchBy=PersonName&searchString=abc *@
                 </select>
 
                 <input type="search" id="Search" class="search-text"
