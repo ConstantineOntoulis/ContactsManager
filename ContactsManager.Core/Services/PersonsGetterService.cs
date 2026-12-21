@@ -1,10 +1,7 @@
 using System.Globalization;
 using System.Linq.Expressions;
 using CsvHelper;
-using CsvHelper.Configuration;
 using Entities;
-using Exceptions;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using OfficeOpenXml;
 using RepositoryContracts;
@@ -12,8 +9,6 @@ using Serilog;
 using SerilogTimings;
 using ServiceContracts;
 using ServiceContracts.DTO.PersonDTO;
-using ServiceContracts.Enums;
-using Services.Helpers;
 
 namespace Services;
 
@@ -165,55 +160,49 @@ public class PersonsGetterService : IPersonsGetterService
     public virtual async Task<MemoryStream> GetPersonsCSV()
     {
         MemoryStream memoryStream = new MemoryStream();
-        StreamWriter streamWriter = new StreamWriter(memoryStream);
 
-        CsvConfiguration csvConfiguration = new CsvConfiguration(CultureInfo.InvariantCulture);
-
-        CsvWriter csvWriter = new CsvWriter(streamWriter, csvConfiguration);
-
-        //Writes all property names as headings. Eg: Id, Name
-        //csvWriter.WriteHeader<PersonResponse>(); //PersonID, PersonName...
-
-        //PersonName, Email, DateOfBirth, Age, Gender, Country, Address, ReceiveNewsLetters
-        csvWriter.WriteField(nameof(PersonResponse.PersonName));
-        csvWriter.WriteField(nameof(PersonResponse.Email));
-        csvWriter.WriteField(nameof(PersonResponse.DateOfBirth));
-        csvWriter.WriteField(nameof(PersonResponse.Age));
-        csvWriter.WriteField(nameof(PersonResponse.Gender));
-        csvWriter.WriteField(nameof(PersonResponse.Country));
-        csvWriter.WriteField(nameof(PersonResponse.Address));
-        csvWriter.WriteField(nameof(PersonResponse.ReceiveNewsLetters));
-
-        csvWriter.NextRecord();
-
-        List<PersonResponse> persons = await GetAllPersons();
-
-        foreach (PersonResponse person in persons)
+        using (CsvWriter csvWriter = CsvWriter.Create(
+                   memoryStream, leaveOpen: true))
         {
-            csvWriter.WriteField(person.PersonName);
-            csvWriter.WriteField(person.Email);
-            if (person.DateOfBirth.HasValue)
-                csvWriter.WriteField(person.DateOfBirth.Value.ToString("dd-MM-yyyy"));
-            else
-                csvWriter.WriteField("");
+            // Write column headings
+            csvWriter.WriteField(nameof(PersonResponse.PersonName));
+            csvWriter.WriteField(nameof(PersonResponse.Email));
+            csvWriter.WriteField(nameof(PersonResponse.DateOfBirth));
+            csvWriter.WriteField(nameof(PersonResponse.Age));
+            csvWriter.WriteField(nameof(PersonResponse.Gender));
+            csvWriter.WriteField(nameof(PersonResponse.Country));
+            csvWriter.WriteField(nameof(PersonResponse.Address));
+            csvWriter.WriteField(nameof(PersonResponse.ReceiveNewsLetters));
 
-            csvWriter.WriteField(nameof(person.Age));
-            csvWriter.WriteField(nameof(person.Gender));
-            csvWriter.WriteField(nameof(person.Country));
-            csvWriter.WriteField(nameof(person.Address));
-            csvWriter.WriteField(nameof(person.ReceiveNewsLetters));
+            csvWriter.EndRecord();
 
-            csvWriter.NextRecord();
-            csvWriter.Flush();
+            List<PersonResponse> persons = await GetAllPersons();
+
+            // Write person records
+            foreach (PersonResponse person in persons)
+            {
+                csvWriter.WriteField(person.PersonName);
+                csvWriter.WriteField(person.Email);
+
+                csvWriter.WriteField(
+                    person.DateOfBirth?.ToString(
+                        "dd-MM-yyyy",
+                        CultureInfo.InvariantCulture) ?? "");
+
+                csvWriter.WriteField(person.Age);
+                csvWriter.WriteField(person.Gender);
+                csvWriter.WriteField(person.Country);
+                csvWriter.WriteField(person.Address);
+                csvWriter.WriteField(person.ReceiveNewsLetters);
+
+                csvWriter.EndRecord();
+            }
+
+            await csvWriter.FlushAsync();
         }
 
-        //Writes all objects in the given collection Eg: Id, Name
-        //                                               1, abc
-        //                                               2, def
-        //await csvWriter.WriteRecordsAsync(persons);
-        //1,abc,...
-
         memoryStream.Position = 0;
+
         return memoryStream;
     }
 
