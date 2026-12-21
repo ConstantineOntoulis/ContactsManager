@@ -1,4 +1,3 @@
-using System.Globalization;
 using Entities;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.EntityFrameworkCore;
@@ -16,17 +15,13 @@ public static class ConfigureServicesExtension
     {
         ExcelPackage.License.SetNonCommercialPersonal("Tino");
 
-        var culture = new CultureInfo("en-GB");
-
         services.AddControllersWithViews();
 
         services.AddScoped<ICountriesRepository, CountriesRepository>();
         services.AddScoped<IPersonsRepository, PersonsRepository>();
         services.AddScoped<ICountriesService, CountriesService>();
 
-        services.AddScoped<IPersonsGetterService, PersonsGetterServiceWithFewExcelFields>();
-        services.AddScoped<PersonsGetterService, PersonsGetterService>();
-
+        services.AddScoped<IPersonsGetterService, PersonsGetterService>();
         services.AddScoped<IPersonsAdderService, PersonsAdderService>();
         services.AddScoped<IPersonsSorterService, PersonsSorterService>();
         services.AddScoped<IPersonsUpdaterService, PersonsUpdaterService>();

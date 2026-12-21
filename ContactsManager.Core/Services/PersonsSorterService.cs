@@ -1,6 +1,4 @@
 using Microsoft.Extensions.Logging;
-using RepositoryContracts;
-using Serilog;
 using ServiceContracts;
 using ServiceContracts.DTO.PersonDTO;
 using ServiceContracts.Enums;
@@ -9,15 +7,11 @@ namespace Services;
 
 public class PersonsSorterService : IPersonsSorterService
 {
-    private readonly IPersonsRepository _personsRepository;
     private readonly ILogger<PersonsSorterService> _logger;
-    private readonly IDiagnosticContext _diagnosticContext;
 
-    public PersonsSorterService(IPersonsRepository personsRepository, ILogger<PersonsSorterService> logger, IDiagnosticContext diagnosticContext)
+    public PersonsSorterService(ILogger<PersonsSorterService> logger)
     {
-        _personsRepository = personsRepository;
         _logger = logger;
-        _diagnosticContext = diagnosticContext;
     }
 
     public async Task<List<PersonResponse>> GetSortedPeople(List<PersonResponse> allPeople, string sortBy,

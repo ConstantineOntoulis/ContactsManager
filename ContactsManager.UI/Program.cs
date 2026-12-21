@@ -1,4 +1,3 @@
-using contacts.Middleware;
 using contacts.StartupExtensions;
 using Serilog;
 
@@ -25,7 +24,6 @@ if (builder.Environment.IsDevelopment())
 else
 {
     app.UseExceptionHandler("/Error");
-    app.UseExceptionHandlingMiddleware();
 }
 
 app.UseSerilogRequestLogging();

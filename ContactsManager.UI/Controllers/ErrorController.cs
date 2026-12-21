@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
 namespace contacts;
@@ -8,14 +7,8 @@ public class ErrorController : Controller
     [Route("/Error")]
     public IActionResult Error()
     {
-        IExceptionHandlerPathFeature? exceptionHandlerPathFeature =
-            HttpContext.Features.Get<IExceptionHandlerPathFeature>();
+        ViewBag.ErrorMessage = "An unexpected error occurred.";
 
-        if (exceptionHandlerPathFeature != null && exceptionHandlerPathFeature.Error != null)
-        {
-            ViewBag.ErrorMessage = exceptionHandlerPathFeature.Error.Message;
-        }
-        
         return View();
     }
 }

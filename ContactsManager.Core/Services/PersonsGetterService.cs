@@ -25,7 +25,7 @@ public class PersonsGetterService : IPersonsGetterService
         _diagnosticContext = diagnosticContext;
     }
 
-    public virtual async Task<List<PersonResponse>> GetAllPersons()
+    public async Task<List<PersonResponse>> GetAllPersons()
     {
         _logger.LogInformation("GetAllPersons of PersonsService");
 
@@ -35,7 +35,7 @@ public class PersonsGetterService : IPersonsGetterService
             .Select(temp => temp.ToPersonResponse()).ToList();
     }
 
-    public virtual async Task<PersonResponse?> GetPersonByPersonID(Guid? personID)
+    public async Task<PersonResponse?> GetPersonByPersonID(Guid? personID)
     {
         if (personID == null)
             return null;
@@ -48,7 +48,7 @@ public class PersonsGetterService : IPersonsGetterService
         return person.ToPersonResponse();
     }
 
-    public virtual async Task<List<PersonResponse>> GetFilteredPersons(
+    public async Task<List<PersonResponse>> GetFilteredPersons(
         string searchBy, string? searchString)
     {
         _logger.LogInformation("GetFilteredPersons of PersonsService");
@@ -63,7 +63,7 @@ public class PersonsGetterService : IPersonsGetterService
                 people = await GetAllPersons();
             }
 
-            _diagnosticContext.Set("People", people);
+            _diagnosticContext.Set("PersonCount", people.Count);
 
             return people;
         }
@@ -124,9 +124,6 @@ public class PersonsGetterService : IPersonsGetterService
             return allPeople;
         }
 
-        if (predicate == null)
-            return await GetAllPersons();
-
         List<Person> matchingPeople;
 
         using (Operation.Time("Time for Filtered Persons from Database"))
@@ -134,14 +131,14 @@ public class PersonsGetterService : IPersonsGetterService
             matchingPeople = await _personsRepository.GetFilteredPersons(predicate);
         }
 
-        _diagnosticContext.Set("Persons", matchingPeople);
+        _diagnosticContext.Set("PersonCount", matchingPeople.Count);
 
         return matchingPeople
             .Select(person => person.ToPersonResponse())
             .ToList();
     }
 
-    public virtual async Task<MemoryStream> GetPersonsCSV()
+    public async Task<MemoryStream> GetPersonsCSV()
     {
         MemoryStream memoryStream = new MemoryStream();
 
@@ -189,7 +186,7 @@ public class PersonsGetterService : IPersonsGetterService
         return memoryStream;
     }
 
-    public virtual async Task<MemoryStream> GetPersonsExcel()
+    public async Task<MemoryStream> GetPersonsExcel()
     {
         MemoryStream memoryStream = new MemoryStream();
         using (ExcelPackage excelPackage = new ExcelPackage())

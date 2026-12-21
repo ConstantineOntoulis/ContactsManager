@@ -1,5 +1,3 @@
-using Entities;
-
 namespace ServiceContracts.DTO.CountryDTO;
 
 /// <summary>
@@ -28,6 +26,6 @@ public class CountryResponse
 
     public override int GetHashCode()
     {
-        return base.GetHashCode();
+        return HashCode.Combine(CountryID, CountryName);
     }
 }

@@ -1,8 +1,6 @@
 using Entities;
 using Exceptions;
-using Microsoft.Extensions.Logging;
 using RepositoryContracts;
-using Serilog;
 using ServiceContracts;
 using ServiceContracts.DTO.PersonDTO;
 using Services.Helpers;
@@ -12,14 +10,10 @@ namespace Services;
 public class PersonsUpdaterService : IPersonsUpdaterService
 {
     private readonly IPersonsRepository _personsRepository;
-    private readonly ILogger<PersonsUpdaterService> _logger;
-    private readonly IDiagnosticContext _diagnosticContext;
 
-    public PersonsUpdaterService(IPersonsRepository personsRepository, ILogger<PersonsUpdaterService> logger, IDiagnosticContext diagnosticContext)
+    public PersonsUpdaterService(IPersonsRepository personsRepository)
     {
         _personsRepository = personsRepository;
-        _logger = logger;
-        _diagnosticContext = diagnosticContext;
     }
 
     public async Task<PersonResponse> UpdatePerson(PersonUpdateRequest? personUpdateRequest)

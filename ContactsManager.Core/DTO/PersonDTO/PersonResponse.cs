@@ -1,4 +1,3 @@
-using Entities;
 using ServiceContracts.Enums;
 
 namespace ServiceContracts.DTO.PersonDTO;
@@ -40,7 +39,15 @@ public class PersonResponse
 
     public override int GetHashCode()
     {
-        return base.GetHashCode();
+        return HashCode.Combine(
+            PersonID,
+            PersonName,
+            Email,
+            DateOfBirth,
+            Gender,
+            CountryID,
+            Address,
+            ReceiveNewsLetters);
     }
 
     public override string ToString()
