@@ -1,9 +1,4 @@
-using contacts.Filters;
 using contacts.Filters.ActionFilters;
-using contacts.Filters.AuthorizationFilters;
-using contacts.Filters.ExceptionFilters;
-using contacts.Filters.ResourceFilters;
-using contacts.Filters.ResultFilters;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Rotativa.AspNetCore;
@@ -15,11 +10,6 @@ using ServiceContracts.Enums;
 namespace contacts;
 
 [Route("persons")]
-[TypeFilter(typeof(ResponseHeaderActionFilter),
-    Arguments = new object[] { "My-Key-From-Controller", "My-Value-From-Controller" }, Order = 2)]
-[TypeFilter(typeof(AsyncResponseHeaderActionFilter),
-    Arguments = new object[] { "My-Key-From-AsyncActionMethod", "My-Value-From-AsyncActionMethod" }, Order = 1)]
-[TypeFilter(typeof(HandleExceptionFilter))]
 public class HomeController : Controller
 {
     private readonly IPersonsGetterService _personsGetterService;
@@ -48,9 +38,6 @@ public class HomeController : Controller
     [Route("/")]
     [Route("index")]
     [TypeFilter(typeof(PersonsListActionFilter))]
-    [ResponseHeaderActionFilter("My-Key-From-ActionMethod", "My-Value-From-ActionMethod")]
-    [FactoryResponseHeaderActionFilter("X-App", "ContactsManager", 1)]
-    [SkipFilter]
     public async Task<IActionResult> Index(string searchBy, string? searchString,
         string sortBy = nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)
     {
@@ -98,7 +85,6 @@ public class HomeController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [TypeFilter(typeof(PersonCreateAndEditPostActionFilter))]
-    [TypeFilter(typeof(FeatureDisabledResourceFilter), Arguments = new object[] { false })]
     public async Task<IActionResult> Create(PersonAddRequest personRequest)
     {
         //model validation is handled by PersonCreateAndEditPostActionFilter
@@ -109,7 +95,6 @@ public class HomeController : Controller
 
     [HttpGet]
     [Route("edit/{personID}")]
-    [TypeFilter(typeof(TokenResultFilter))]
     public async Task<IActionResult> EditPerson(Guid personID)
     {
         PersonResponse? personResponse = await _personsGetterService.GetPersonByPersonID(personID);
@@ -138,7 +123,6 @@ public class HomeController : Controller
     [Route("edit/{personID}")]
     [ValidateAntiForgeryToken]
     [TypeFilter(typeof(PersonCreateAndEditPostActionFilter))]
-    [TypeFilter(typeof(TokenAuthorizationFilter))]
     public async Task<IActionResult> Edit(
         [FromRoute] Guid personID,
         PersonUpdateRequest personRequest)
@@ -177,6 +161,7 @@ public class HomeController : Controller
 
     [HttpPost]
     [Route("delete/{personID}")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(PersonUpdateRequest personUpdateRequest)
     {
         PersonResponse? personResponse = await _personsGetterService.GetPersonByPersonID(personUpdateRequest.PersonID);
