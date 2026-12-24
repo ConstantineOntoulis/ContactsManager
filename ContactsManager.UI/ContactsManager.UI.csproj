@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
@@ -23,9 +24,9 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Rotativa.AspNetCore" Version="1.5.0" />
-    <PackageReference Include="Serilog" Version="4.4.2" />
-    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
-    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="10.0.1" />
+    <PackageReference Include="Serilog" Version="4.4.3-dev-02525" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.2-dev-02525" />
+    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="11.0.0-dev-00216" />
     <PackageReference Include="Serilog.Sinks.Seq" Version="9.2.0" />
   </ItemGroup>
 
