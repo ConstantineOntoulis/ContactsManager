@@ -12,10 +12,12 @@
 
     <ItemGroup>
         <PackageReference Include="CsvHelper" Version="34.1.0" />
-        <PackageReference Include="EPPlus" Version="8.7.4" />
-        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-        <PackageReference Include="Serilog" Version="4.4.2" />
-        <PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+        <PackageReference Include="EPPlus" Version="9.0.0-rc" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.15" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Newtonsoft.Json" Version="14.0.1-beta2" />
+        <PackageReference Include="Serilog" Version="4.4.3-dev-02525" />
+        <PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.2-dev-02525" />
         <PackageReference Include="SerilogTimings" Version="3.1.0" />
     </ItemGroup>
 
