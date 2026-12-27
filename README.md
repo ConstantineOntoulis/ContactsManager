@@ -54,36 +54,6 @@ flowchart TD
     Infrastructure --> DB[(SQL Server)]
 ```
 
-## Getting started
-
-You will need the .NET 11 SDK, a running SQL Server instance and a compatible `dotnet-ef` tool. Rider, Visual Studio or the .NET CLI can be used to work with the solution.
-
-```bash
-git clone https://github.com/ConstantineOntoulis/ContactsManager.git
-cd ContactsManager
-dotnet restore ContactsManagerSolution.slnx
-```
-
-Configure your SQL Server connection before running the application. Override `ConnectionStrings:DefaultConnection` and the Serilog SQL sink connection string with your own local configuration. The repository's default configuration targets a local SQL Server instance; Seq is configured at `http://localhost:5341` and can be run separately if needed.
-
-For example, in PowerShell:
-
-```powershell
-$env:ConnectionStrings__DefaultConnection = "YOUR_SQL_CONNECTION_STRING"
-$env:Serilog__WriteTo__2__Args__connectionString = $env:ConnectionStrings__DefaultConnection
-```
-
-From the UI directory, check and apply the existing EF Core migrations:
-
-```bash
-cd ContactsManager.UI
-dotnet ef migrations list --project ../ContactsManager.Infrastructure --startup-project .
-dotnet ef database update --project ../ContactsManager.Infrastructure --startup-project .
-dotnet run
-```
-
-Open the local URL printed in the terminal. Keep the seed JSON files available in the working directory when EF Core builds its model. PDF functionality requires the appropriate `wkhtmltopdf` binary in `wwwroot/Rotativa`.
-
 ## Project status
 
 This is an evolving personal project. It was originally built on .NET 10 and has since been migrated to .NET 11, alongside the architectural refactoring and introduction of Identity-related infrastructure.
