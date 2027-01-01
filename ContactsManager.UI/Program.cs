@@ -1,6 +1,6 @@
 using contacts.StartupExtensions;
 using Serilog;
-
+//Happy New Year!!! :D
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration loggerConfiguration) =>
